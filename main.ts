@@ -22,6 +22,12 @@ function main(): void {
   if (LINE !== LINE.trim()) {
     throw new Error("line must not carry leading or trailing space");
   }
+  // One sentence only: the brief asks for a single-sentence message,
+  // so the turn rides a semicolon and the only full stop ends it.
+  const stops = [...LINE].filter((c) => c === "." || c === "!" || c === "?");
+  if (stops.length !== 1 || !LINE.endsWith(".")) {
+    throw new Error("line must be exactly one sentence");
+  }
   // The beats, guarded so a careless edit cannot drop one: the
   // battery at 3%, the one specific everyday detail (forty minutes
   // of a stranger pressure-washing a driveway in Ohio), and the
